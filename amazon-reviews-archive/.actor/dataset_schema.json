@@ -1,0 +1,46 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "market": { "type": "string", "title": "Marketplace" },
+      "asin": { "type": "string", "title": "ASIN" },
+      "review_id": { "type": "string", "title": "Review ID" },
+      "review_date": { "type": "string", "title": "Review Date" },
+      "review_star": { "type": "integer", "title": "Star Rating" },
+      "review_title": { "type": "string", "title": "Review Title" },
+      "review_content": { "type": "string", "title": "Review Content" },
+      "review_word_count": { "type": "integer", "title": "Word Count" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Reviews Overview",
+      "transformation": {
+        "fields": [
+          "market",
+          "asin",
+          "review_date",
+          "review_star",
+          "review_title",
+          "review_content",
+          "review_word_count",
+          "review_id"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "market": { "label": "Market", "format": "text" },
+          "asin": { "label": "ASIN", "format": "text" },
+          "review_date": { "label": "Date", "format": "text" },
+          "review_star": { "label": "Stars", "format": "number" },
+          "review_title": { "label": "Title", "format": "text" },
+          "review_content": { "label": "Review Content", "format": "text" },
+          "review_word_count": { "label": "Words", "format": "number" },
+          "review_id": { "label": "Review ID", "format": "text" }
+        }
+      }
+    }
+  }
+}

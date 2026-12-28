@@ -1,0 +1,87 @@
+{
+  "title": "Amazon Historical Reviews Archive Input",
+  "description": "Query archived multi-year Amazon customer reviews by ASIN or product URL across US, UK, and DE marketplaces.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "asins": {
+      "title": "ASINs or Amazon Product URLs",
+      "type": "array",
+      "description": "List of 10-character Amazon ASINs (e.g. B0C8M8JVMC) or Amazon product URLs. ASINs are automatically extracted and deduplicated.",
+      "editor": "stringList",
+      "prefill": ["B0C8M8JVMC"],
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "market": {
+      "title": "Amazon Marketplace",
+      "type": "string",
+      "description": "Target Amazon marketplace code.",
+      "editor": "select",
+      "default": "us",
+      "enum": ["us", "uk", "de"],
+      "enumTitles": ["United States (amazon.com)", "United Kingdom (amazon.co.uk)", "Germany (amazon.de)"]
+    },
+    "maxReviewsPerAsin": {
+      "title": "Max Reviews per ASIN",
+      "type": "integer",
+      "description": "Maximum number of archived reviews to retrieve per ASIN (1 to 10,000).",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "minStar": {
+      "title": "Minimum Star Rating",
+      "type": "integer",
+      "description": "Optional lower bound for star rating (1–5).",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "maxStar": {
+      "title": "Maximum Star Rating",
+      "type": "integer",
+      "description": "Optional upper bound for star rating (1–5). Set to 3 to focus on negative/critical reviews.",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "startDate": {
+      "title": "Start Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional earliest review publication date (inclusive, YYYY-MM-DD).",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "endDate": {
+      "title": "End Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional latest review publication date (inclusive, YYYY-MM-DD).",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "minWordCount": {
+      "title": "Minimum Word Count",
+      "type": "integer",
+      "description": "Optional minimum review body word count (useful for filtering detailed VoC feedback).",
+      "minimum": 1
+    },
+    "sortBy": {
+      "title": "Sort Field",
+      "type": "string",
+      "description": "Field used to order reviews.",
+      "editor": "select",
+      "default": "review_date",
+      "enum": ["review_date", "review_star", "review_word_count"],
+      "enumTitles": ["Review Date", "Star Rating", "Word Count"]
+    },
+    "sortOrder": {
+      "title": "Sort Direction",
+      "type": "string",
+      "description": "Sort direction for the selected field.",
+      "editor": "select",
+      "default": "desc",
+      "enum": ["desc", "asc"],
+      "enumTitles": ["Descending (newest / highest first)", "Ascending (oldest / lowest first)"]
+    }
+  },
+  "required": ["asins"]
+}

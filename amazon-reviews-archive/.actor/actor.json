@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "amazon-reviews-archive",
+  "title": "Amazon Historical Reviews Archive (2019+)",
+  "description": "Query 1B+ structured Amazon historical customer reviews archived since 2019 by ASIN, marketplace (US/UK/DE), star rating, date range, and word count. Powered by Sentirix.ai managed data infrastructure.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
