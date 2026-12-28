@@ -1,0 +1,53 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "mode": { "type": "string", "title": "Mode" },
+      "market": { "type": "string", "title": "Marketplace" },
+      "asin": { "type": "string", "title": "ASIN" },
+      "title": { "type": "string", "title": "Title" },
+      "brand": { "type": "string", "title": "Brand" },
+      "price": { "type": "number", "title": "Price" },
+      "rating": { "type": "number", "title": "Rating" },
+      "rating_count": { "type": "integer", "title": "Review Count" },
+      "month_sales": { "type": "integer", "title": "Monthly Sales" },
+      "parent_asin": { "type": "string", "title": "Parent ASIN" },
+      "variant_count": { "type": "integer", "title": "Variant Count" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Products Overview",
+      "transformation": {
+        "fields": [
+          "mode",
+          "market",
+          "asin",
+          "brand",
+          "title",
+          "price",
+          "rating",
+          "rating_count",
+          "month_sales",
+          "variant_count"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "mode": { "label": "Mode", "format": "text" },
+          "market": { "label": "Market", "format": "text" },
+          "asin": { "label": "ASIN", "format": "text" },
+          "brand": { "label": "Brand", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "price": { "label": "Price", "format": "number" },
+          "rating": { "label": "Rating", "format": "number" },
+          "rating_count": { "label": "Reviews", "format": "number" },
+          "month_sales": { "label": "Monthly Sales", "format": "number" },
+          "variant_count": { "label": "Variants", "format": "number" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "amazon-product-catalog",
+  "title": "Amazon Product Catalog, ASIN Details & Variants Data",
+  "description": "Search 500M+ Amazon products, retrieve full ASIN listing details (Buy Box, BSR, FBA fees, bullets, seller info), and inspect parent-child SKU variant families across US, UK, and DE. Powered by Sentirix.ai.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

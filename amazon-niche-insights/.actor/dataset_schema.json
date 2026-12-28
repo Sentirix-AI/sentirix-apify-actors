@@ -1,0 +1,58 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "mode": { "type": "string", "title": "Mode" },
+      "market": { "type": "string", "title": "Marketplace" },
+      "niche_name": { "type": "string", "title": "Niche Name" },
+      "category_id": { "type": "string", "title": "Category ID" },
+      "category_name": { "type": "string", "title": "Category Name" },
+      "demand": { "type": "number", "title": "Demand" },
+      "product_count": { "type": "integer", "title": "Products" },
+      "avg_price": { "type": "number", "title": "Avg Price" },
+      "search_volume_t360": { "type": "integer", "title": "Search Vol (360d)" },
+      "sales_t30": { "type": "integer", "title": "Sales (30d)" },
+      "sales_t30_growth": { "type": "number", "title": "Sales Growth %" },
+      "revenue_t30": { "type": "integer", "title": "Revenue (30d)" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Niche & Category Insights Overview",
+      "transformation": {
+        "fields": [
+          "mode",
+          "market",
+          "niche_name",
+          "category_id",
+          "category_name",
+          "demand",
+          "product_count",
+          "avg_price",
+          "search_volume_t360",
+          "sales_t30",
+          "sales_t30_growth",
+          "revenue_t30"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "mode": { "label": "Mode", "format": "text" },
+          "market": { "label": "Market", "format": "text" },
+          "niche_name": { "label": "Niche", "format": "text" },
+          "category_id": { "label": "Category ID", "format": "text" },
+          "category_name": { "label": "Category Name", "format": "text" },
+          "demand": { "label": "Demand", "format": "number" },
+          "product_count": { "label": "Products", "format": "number" },
+          "avg_price": { "label": "Avg Price", "format": "number" },
+          "search_volume_t360": { "label": "Vol 360d", "format": "number" },
+          "sales_t30": { "label": "Sales 30d", "format": "number" },
+          "sales_t30_growth": { "label": "Sales Growth %", "format": "number" },
+          "revenue_t30": { "label": "Revenue 30d", "format": "number" }
+        }
+      }
+    }
+  }
+}

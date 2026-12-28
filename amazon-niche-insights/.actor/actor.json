@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "amazon-niche-insights",
+  "title": "Amazon Niche & Category Insights Data (Opportunity Explorer)",
+  "description": "Query Amazon Product Opportunity Explorer niches, 24-month Category Insights (sales, revenue, MoM growth, ad CPC, competition counts), and category trees with Best Sellers & Hot New Releases. Powered by Sentirix.ai.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

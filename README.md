@@ -2,22 +2,26 @@
 
 Official Apify Actors powered by **[Sentirix.ai](https://sentirix.ai)** managed Amazon & e-commerce structured data infrastructure (`POST https://api.sentirix.ai/query` & [`sentirix-data`](https://pypi.org/project/sentirix-data/) Python SDK).
 
-Unlike fragile browser scrapers that break on CAPTCHAs or hit front-end pagination walls, Sentirix Actors query continuously maintained, pre-indexed structured commerce datasets with sub-second response times, zero proxy management, and strict schema contracts.
+Unlike fragile browser-based tools that break on CAPTCHAs or hit front-end pagination walls, Sentirix Actors query continuously maintained, pre-indexed structured commerce datasets with sub-second response times, zero proxy management, and strict schema contracts.
 
 ## Actors
 
-| Folder | Actor Title | Underlying Dataset | Highlights |
+| Folder (`Folder path`) | Actor Title | Underlying Datasets | PPE Event Name |
 |---|---|---|---|
-| [`amazon-reviews-archive`](./amazon-reviews-archive) | **Amazon Historical Reviews Archive (2019+)** | `product_review` | Query 1B+ multi-year Amazon customer reviews archived since 2019 across US, UK, and DE with star rating, date range, and word count filters. |
+| [`amazon-reviews-archive`](./amazon-reviews-archive) | **Amazon Historical Reviews Archive (2019+)** | `product_review` | `review-item` |
+| [`amazon-price-bsr-history`](./amazon-price-bsr-history) | **Amazon Price & BSR History Data (Keepa Alternative)** | `product_history` | `history-record` |
+| [`amazon-product-catalog`](./amazon-product-catalog) | **Amazon Product Catalog, ASIN Details & Variants Data** | `product_search`, `product_detail`, `product_variant` | `product-item` |
+| [`amazon-keyword-intelligence`](./amazon-keyword-intelligence) | **Amazon Keyword, ABA Trends, SERP & Reverse-ASIN Data** | `keyword`, `keyword_aba_trend`, `keyword_serp_result`, `product_keyword`, `keyword_alexa_question` | `keyword-item` |
+| [`amazon-niche-insights`](./amazon-niche-insights) | **Amazon Niche & Category Insights Data (Opportunity Explorer)** | `niche`, `category_insight`, `category` | `insight-item` |
 
 ## Linking an Actor in Apify Console
 
-Apify supports linking individual Actors directly from a monorepo via **Folder path**:
+Apify supports linking each Actor independently from this monorepo via **Folder path**:
 
 1. In [Apify Console](https://console.apify.com/), go to **Actors → Create new → Link Git repository**.
-2. Set **Git URL** to `https://github.com/Sentirix-AI/sentirix-apify-actors`, **Branch** to `main`, and **Folder path** to `amazon-reviews-archive`.
+2. Set **Git URL** to `https://github.com/Sentirix-AI/sentirix-apify-actors.git` (or SSH + Deploy Key if private), **Branch** to `main`, and **Folder path** to the Actor directory from the table above.
 3. Under **Source → Environment variables**, add `SENTIRIX_API_KEY` (mark as **Secret**).
-4. Click **Build**, run a quick test, then configure **Pay per event** (`review-item`) under **Publication → Monetization**.
+4. Click **Build**, run a test, then configure **Pay per event** with the Actor's PPE Event Name under **Publication → Monetization**.
 
 ## Links
 

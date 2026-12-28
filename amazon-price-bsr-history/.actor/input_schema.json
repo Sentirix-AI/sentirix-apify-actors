@@ -1,0 +1,41 @@
+{
+  "title": "Amazon Price & BSR History Data Input",
+  "description": "Retrieve daily historical price, BSR, rating, review count, and estimated monthly sales series for Amazon ASINs across US, UK, and DE.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "asins": {
+      "title": "ASINs or Amazon Product URLs",
+      "type": "array",
+      "description": "1–100 Amazon ASINs (e.g. B0C8M8JVMC) or Amazon product URLs. ASINs are extracted and deduplicated automatically.",
+      "editor": "stringList",
+      "prefill": ["B0C8M8JVMC"],
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "market": {
+      "title": "Amazon Marketplace",
+      "type": "string",
+      "description": "Target Amazon marketplace code.",
+      "editor": "select",
+      "default": "us",
+      "enum": ["us", "uk", "de"],
+      "enumTitles": ["United States (amazon.com)", "United Kingdom (amazon.co.uk)", "Germany (amazon.de)"]
+    },
+    "startDate": {
+      "title": "Start Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional start date for the historical time series (inclusive, YYYY-MM-DD). Omit for the default 3-month window.",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "endDate": {
+      "title": "End Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional end date for the historical time series (inclusive, YYYY-MM-DD).",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "required": ["asins"]
+}

@@ -1,0 +1,49 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "mode": { "type": "string", "title": "Mode" },
+      "market": { "type": "string", "title": "Marketplace" },
+      "keyword": { "type": "string", "title": "Keyword" },
+      "asin": { "type": "string", "title": "ASIN" },
+      "search_volumn_t90": { "type": "integer", "title": "Search Vol (90d)" },
+      "search_volumn_t360": { "type": "integer", "title": "Search Vol (360d)" },
+      "click_count_t360": { "type": "integer", "title": "Clicks (360d)" },
+      "cvr_t360": { "type": "number", "title": "CVR (360d)" },
+      "ctr_t360": { "type": "number", "title": "CTR (360d)" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Keyword Intelligence Overview",
+      "transformation": {
+        "fields": [
+          "mode",
+          "market",
+          "keyword",
+          "asin",
+          "search_volumn_t90",
+          "search_volumn_t360",
+          "click_count_t360",
+          "cvr_t360",
+          "ctr_t360"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "mode": { "label": "Mode", "format": "text" },
+          "market": { "label": "Market", "format": "text" },
+          "keyword": { "label": "Keyword", "format": "text" },
+          "asin": { "label": "ASIN", "format": "text" },
+          "search_volumn_t90": { "label": "Vol 90d", "format": "number" },
+          "search_volumn_t360": { "label": "Vol 360d", "format": "number" },
+          "click_count_t360": { "label": "Clicks 360d", "format": "number" },
+          "cvr_t360": { "label": "CVR", "format": "number" },
+          "ctr_t360": { "label": "CTR", "format": "number" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "title": "Amazon Keyword, ABA Trends, SERP & Reverse-ASIN Input",
+  "description": "Query Amazon keyword analytics, historical Brand Analytics (ABA) trends, structured SERP snapshots, reverse-ASIN keywords, or buyer questions.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Query Mode",
+      "type": "string",
+      "description": "Select which Amazon keyword dataset to query.",
+      "editor": "select",
+      "default": "keyword_search",
+      "enum": ["keyword_search", "aba_trend", "serp", "reverse_asin", "buyer_questions"],
+      "enumTitles": [
+        "Keyword Search & Metrics (keyword, US)",
+        "ABA Historical Search Rank Trends (keyword_aba_trend)",
+        "Amazon SERP Snapshots (keyword_serp_result)",
+        "Reverse-ASIN Traffic Keywords (product_keyword)",
+        "Rufus / Alexa Buyer Questions (keyword_alexa_question)"
+      ]
+    },
+    "market": {
+      "title": "Amazon Marketplace",
+      "type": "string",
+      "description": "Target Amazon marketplace code. Note: 'keyword_search' mode supports 'us' only.",
+      "editor": "select",
+      "default": "us",
+      "enum": ["us", "uk", "de"],
+      "enumTitles": ["United States (amazon.com)", "United Kingdom (amazon.co.uk)", "Germany (amazon.de)"]
+    },
+    "keywords": {
+      "title": "Keywords (keyword_search / aba_trend / serp / buyer_questions)",
+      "type": "array",
+      "description": "Target search terms. Required for 'aba_trend', 'serp', and 'buyer_questions' modes; optional filter for 'keyword_search'.",
+      "editor": "stringList",
+      "prefill": ["wireless earbuds"],
+      "maxItems": 100
+    },
+    "keywordContains": {
+      "title": "Keyword Contains (keyword_search mode)",
+      "type": "string",
+      "description": "Optional substring / phrase match for discovering related keywords in 'keyword_search' mode.",
+      "editor": "textfield"
+    },
+    "minSearchVolume90d": {
+      "title": "Min 90-Day Search Volume (keyword_search mode)",
+      "type": "integer",
+      "description": "Optional lower bound on 90-day search volume.",
+      "minimum": 0
+    },
+    "maxMonthlyAbaRank": {
+      "title": "Max Monthly ABA Rank (keyword_search mode)",
+      "type": "integer",
+      "description": "Optional upper bound on monthly ABA search frequency rank (smaller is more popular).",
+      "minimum": 1
+    },
+    "reportType": {
+      "title": "ABA Report Granularity (aba_trend mode)",
+      "type": "string",
+      "description": "Monthly or weekly ABA report period.",
+      "editor": "select",
+      "default": "month",
+      "enum": ["month", "week"],
+      "enumTitles": ["Monthly (default)", "Weekly"]
+    },
+    "startDate": {
+      "title": "ABA Start Date (YYYY-MM-DD, aba_trend mode)",
+      "type": "string",
+      "description": "Optional earliest ABA report date (YYYY-MM-DD).",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "endDate": {
+      "title": "ABA End Date (YYYY-MM-DD, aba_trend mode)",
+      "type": "string",
+      "description": "Optional latest ABA report date (YYYY-MM-DD).",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "asins": {
+      "title": "ASINs or Product URLs (reverse_asin mode)",
+      "type": "array",
+      "description": "Required for 'reverse_asin' mode. Accepts 1–100 Amazon ASINs or product URLs.",
+      "editor": "stringList",
+      "maxItems": 100
+    },
+    "keywordsPerAsinLimit": {
+      "title": "Keywords Limit per ASIN (reverse_asin mode)",
+      "type": "integer",
+      "description": "Optional cap on number of keywords returned per ASIN in 'reverse_asin' mode (1–500).",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "sortBy": {
+      "title": "Sort Field (keyword_search mode)",
+      "type": "string",
+      "description": "Field used to sort keyword search results.",
+      "editor": "select",
+      "default": "search_volumn_t90",
+      "enum": [
+        "search_volumn_t90",
+        "search_volumn_t360",
+        "search_volumn_growth_t90",
+        "click_count_t360",
+        "order_count_t360",
+        "cvr_t360",
+        "ctr_t360",
+        "month_aba.rank"
+      ],
+      "enumTitles": [
+        "90-Day Search Volume",
+        "360-Day Search Volume",
+        "90-Day Search Growth",
+        "360-Day Clicks",
+        "360-Day Orders",
+        "360-Day CVR",
+        "360-Day CTR",
+        "Monthly ABA Rank"
+      ]
+    },
+    "sortOrder": {
+      "title": "Sort Direction",
+      "type": "string",
+      "description": "Sort direction for keyword_search or aba_trend.",
+      "editor": "select",
+      "default": "desc",
+      "enum": ["desc", "asc"],
+      "enumTitles": ["Descending", "Ascending"]
+    },
+    "maxItems": {
+      "title": "Max Results (keyword_search mode)",
+      "type": "integer",
+      "description": "Maximum keywords to return in 'keyword_search' mode (1–5000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 5000
+    }
+  }
+}

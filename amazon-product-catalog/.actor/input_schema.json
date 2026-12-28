@@ -1,0 +1,134 @@
+{
+  "title": "Amazon Product Catalog, ASIN Details & Variants Input",
+  "description": "Query Amazon products via catalog search, full ASIN detail lookup, or parent-child SKU variation lookup.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Query Mode",
+      "type": "string",
+      "description": "Select whether to search the product catalog, look up full ASIN details, or retrieve child SKU variants.",
+      "editor": "select",
+      "default": "search",
+      "enum": ["search", "detail", "variants"],
+      "enumTitles": [
+        "Product Catalog Search (product_search)",
+        "Full ASIN Details Lookup (product_detail)",
+        "Parent-Child SKU Variants (product_variant)"
+      ]
+    },
+    "market": {
+      "title": "Amazon Marketplace",
+      "type": "string",
+      "description": "Target Amazon marketplace code.",
+      "editor": "select",
+      "default": "us",
+      "enum": ["us", "uk", "de"],
+      "enumTitles": ["United States (amazon.com)", "United Kingdom (amazon.co.uk)", "Germany (amazon.de)"]
+    },
+    "asins": {
+      "title": "ASINs or Amazon Product URLs (detail / variants mode)",
+      "type": "array",
+      "description": "Required for 'detail' and 'variants' modes. Accepts 1–100 ASINs or Amazon product URLs.",
+      "editor": "stringList",
+      "prefill": ["B0C8M8JVMC"],
+      "maxItems": 100
+    },
+    "query": {
+      "title": "Title Search Keywords (search mode)",
+      "type": "string",
+      "description": "Optional full-text match on product title (e.g. 'wireless earbuds').",
+      "editor": "textfield",
+      "prefill": "wireless earbuds"
+    },
+    "brand": {
+      "title": "Brand Filter (search mode)",
+      "type": "string",
+      "description": "Optional brand name filter.",
+      "editor": "textfield"
+    },
+    "categoryId": {
+      "title": "Category Node ID (search mode)",
+      "type": "string",
+      "description": "Optional Amazon browse node ID (matches products inside this category).",
+      "editor": "textfield"
+    },
+    "minPrice": {
+      "title": "Min Price (search mode)",
+      "type": "number",
+      "description": "Optional minimum product price."
+    },
+    "maxPrice": {
+      "title": "Max Price (search mode)",
+      "type": "number",
+      "description": "Optional maximum product price."
+    },
+    "minRating": {
+      "title": "Min Rating (search mode)",
+      "type": "number",
+      "description": "Optional minimum star rating (0–5).",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "minMonthlySales": {
+      "title": "Min Monthly Sales (search mode)",
+      "type": "integer",
+      "description": "Optional minimum estimated monthly unit sales.",
+      "minimum": 0
+    },
+    "shippingMethod": {
+      "title": "Fulfillment Method (search mode)",
+      "type": "string",
+      "description": "Optional fulfillment method filter (e.g. FBA, FBM, AMZ).",
+      "editor": "textfield"
+    },
+    "sortBy": {
+      "title": "Sort Field (search mode)",
+      "type": "string",
+      "description": "Field used to sort catalog search results.",
+      "editor": "select",
+      "default": "month_sales",
+      "enum": [
+        "month_sales",
+        "price",
+        "rating",
+        "rating_count",
+        "root_category_rank",
+        "listed_date",
+        "fba_fee"
+      ],
+      "enumTitles": [
+        "Monthly Sales",
+        "Price",
+        "Star Rating",
+        "Review Count",
+        "Root Category BSR",
+        "Listed Date",
+        "FBA Fee"
+      ]
+    },
+    "sortOrder": {
+      "title": "Sort Direction (search mode)",
+      "type": "string",
+      "description": "Sort direction for search results.",
+      "editor": "select",
+      "default": "desc",
+      "enum": ["desc", "asc"],
+      "enumTitles": ["Descending", "Ascending"]
+    },
+    "maxItems": {
+      "title": "Max Results (search mode)",
+      "type": "integer",
+      "description": "Maximum number of products to return in search mode (1–5000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "includeReviewInsight": {
+      "title": "Include AI Review Insight (detail mode)",
+      "type": "boolean",
+      "description": "When enabled in 'detail' mode, also returns structured AI review pros/cons summary (`insight`).",
+      "default": false
+    }
+  }
+}

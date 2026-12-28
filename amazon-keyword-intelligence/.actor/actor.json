@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "amazon-keyword-intelligence",
+  "title": "Amazon Keyword, ABA Trends, SERP & Reverse-ASIN Data",
+  "description": "Retrieve Amazon keyword search volume, CTR/CVR, historical Brand Analytics (ABA) trends, structured SERP snapshots, reverse-ASIN traffic keywords, and Rufus/Alexa buyer questions. Powered by Sentirix.ai.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

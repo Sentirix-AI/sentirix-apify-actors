@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "amazon-price-bsr-history",
+  "title": "Amazon Price & BSR History Data (Keepa Alternative)",
+  "description": "Query 10B+ daily Amazon historical price, Best Sellers Rank (BSR), rating, review count, and estimated sales time-series across US, UK, and DE. Powered by Sentirix.ai managed data infrastructure.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "title": "Amazon Niche & Category Insights Data Input",
+  "description": "Retrieve Product Opportunity Explorer niche summaries, 24-month Category Insights demand & CPC trends, or Amazon category hierarchies and Best Sellers.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Query Mode",
+      "type": "string",
+      "description": "Select which market/category intelligence dataset to query.",
+      "editor": "select",
+      "default": "niche",
+      "enum": ["niche", "category_insight", "category_tree"],
+      "enumTitles": [
+        "Product Opportunity Explorer Niche (niche, US)",
+        "Category Market Insights & 24m Trends (category_insight, US)",
+        "Category Tree, Best Sellers & New Releases (category)"
+      ]
+    },
+    "market": {
+      "title": "Amazon Marketplace",
+      "type": "string",
+      "description": "Target Amazon marketplace code. Note: 'niche' and 'category_insight' support 'us' only; 'category_tree' supports us, uk, de.",
+      "editor": "select",
+      "default": "us",
+      "enum": ["us", "uk", "de"],
+      "enumTitles": ["United States (amazon.com)", "United Kingdom (amazon.co.uk)", "Germany (amazon.de)"]
+    },
+    "nicheName": {
+      "title": "Niche Name Search (niche mode)",
+      "type": "string",
+      "description": "Match niches by name (provide at least one of nicheName, asins, or searchTerms in 'niche' mode).",
+      "editor": "textfield",
+      "prefill": "wireless earbuds"
+    },
+    "asins": {
+      "title": "ASINs or Product URLs (niche mode)",
+      "type": "array",
+      "description": "Find all Opportunity Explorer niches containing any of these ASINs.",
+      "editor": "stringList",
+      "maxItems": 100
+    },
+    "searchTerms": {
+      "title": "Search Terms (niche mode)",
+      "type": "array",
+      "description": "Find all Opportunity Explorer niches matching these customer search terms.",
+      "editor": "stringList",
+      "maxItems": 100
+    },
+    "includeNicheDetails": {
+      "title": "Include Top Products, Search Terms & Weekly Trends (niche mode)",
+      "type": "boolean",
+      "description": "Include nested top_product, search_terms, and trends arrays on each niche record.",
+      "default": true
+    },
+    "categoryIds": {
+      "title": "Category Node IDs (category_insight / category_tree mode)",
+      "type": "array",
+      "description": "Required for 'category_insight' and 'category_tree' modes (e.g. ['3024148011'] or ['172282']).",
+      "editor": "stringList",
+      "maxItems": 100
+    },
+    "includeBestsellers": {
+      "title": "Include Best Sellers List (category_tree mode)",
+      "type": "boolean",
+      "description": "Include latest Best Sellers products under each category node.",
+      "default": false
+    },
+    "includeNewReleases": {
+      "title": "Include Hot New Releases List (category_tree mode)",
+      "type": "boolean",
+      "description": "Include latest Hot New Releases products under each category node.",
+      "default": false
+    },
+    "rankingProductLimit": {
+      "title": "Products per Ranking List (category_tree mode)",
+      "type": "integer",
+      "description": "Maximum products per Best Sellers / Hot New Releases list (1–100).",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxItems": {
+      "title": "Max Results (niche mode)",
+      "type": "integer",
+      "description": "Maximum niche records to return (1–500).",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 500
+    }
+  }
+}

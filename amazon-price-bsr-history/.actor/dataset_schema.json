@@ -1,0 +1,46 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "market": { "type": "string", "title": "Marketplace" },
+      "asin": { "type": "string", "title": "ASIN" },
+      "granularity": { "type": "string", "title": "Granularity" },
+      "points_count": { "type": "integer", "title": "Data Points" },
+      "latest_date": { "type": "string", "title": "Latest Date" },
+      "latest_price": { "type": "number", "title": "Latest Price" },
+      "latest_bsr": { "type": "integer", "title": "Latest Main BSR" },
+      "history_data": { "type": "array", "title": "Daily History Series" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "History Summary",
+      "transformation": {
+        "fields": [
+          "market",
+          "asin",
+          "granularity",
+          "points_count",
+          "latest_date",
+          "latest_price",
+          "latest_bsr",
+          "history_data"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "market": { "label": "Market", "format": "text" },
+          "asin": { "label": "ASIN", "format": "text" },
+          "granularity": { "label": "Granularity", "format": "text" },
+          "points_count": { "label": "Days", "format": "number" },
+          "latest_date": { "label": "Latest Date", "format": "text" },
+          "latest_price": { "label": "Latest Price", "format": "number" },
+          "latest_bsr": { "label": "Latest BSR", "format": "number" },
+          "history_data": { "label": "History Points", "format": "array" }
+        }
+      }
+    }
+  }
+}
